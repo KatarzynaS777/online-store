@@ -1,0 +1,36 @@
+{% extends 'szablon.html' %}
+{% load static %}
+
+{% block produkt %}
+
+<h2 class="section-title">{{ kategoria_user.nazwa }}</h2>
+
+<div class="grid">
+
+    {% for produkt in kategoria_produkt %}
+    <a class="product-card" href="{% url 'produkt' produkt.id %}">
+
+        {% if produkt.obrazek %}
+            <img src="{% static produkt.obrazek %}" alt="{{ produkt.nazwa }}">
+        {% endif %}
+
+        <div class="product-body">
+
+            <h3>{{ produkt.nazwa }}</h3>
+
+            <p class="desc">
+                {{ produkt.opis|truncatechars:80 }}
+            </p>
+
+            <div class="price">
+                {{ produkt.cena }} zł
+            </div>
+
+        </div>
+
+    </a>
+    {% endfor %}
+
+</div>
+
+{% endblock %}

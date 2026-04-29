@@ -1,0 +1,620 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0d0d0d;
+    color: white;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ===== HEADER ===== */
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 40px;
+
+    background: linear-gradient(270deg, #ff0000, #000000, #ff0000);
+    background-size: 400% 400%;
+    animation: gradientMove 6s ease infinite;
+}
+
+@keyframes gradientMove {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* ===== LOGO ===== */
+.logo img {
+    height: 150px;
+    transition: 0.3s;
+}
+
+.logo img:hover {
+    transform: scale(1.05);
+}
+
+/* ===== SEARCH ===== */
+.search-box {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.search-box input {
+    width: 500px;
+    padding: 14px 25px;
+    border-radius: 40px;
+    border: 1px solid #333;
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+}
+
+.search-box input:focus {
+    outline: none;
+    border-color: red;
+}
+
+/* ===== HERO ===== */
+.hero {
+    height: 520px;
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+        url('/static/img/hero.jpg') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.hero h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 90px;
+    font-weight: 900;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    text-shadow:
+        0 0 10px red,
+        0 0 30px rgba(255, 0, 0, 0.6);
+}
+
+.hero p {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 18px;
+    opacity: 0.8;
+}
+
+/* ===== LAYOUT ===== */
+.page {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 30px;
+    padding: 30px;
+}
+
+.categories {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    /* było 12 → więcej przestrzeni */
+}
+
+.categories a {
+    display: block;
+    width: 100%;
+}
+
+.category-btn {
+    display: block;
+    width: 100%;
+    background: #111;
+    color: white;
+    padding: 16px;
+    border-radius: 14px;
+    text-decoration: none;
+    font-weight: 500;
+    border: 2px solid #333;
+    /* SZARA RAMKA na start */
+    transition: 0.3s;
+}
+
+/* HOVER */
+.category-btn:hover {
+    background: #111;
+    border-color: red;
+    box-shadow: inset 0 0 10px rgba(255, 0, 0, 0.3);
+}
+
+
+.category-btn.active {
+    border-color: red;
+    box-shadow: 0 0 12px rgba(255, 0, 0, 0.5);
+}
+
+/* ===== TYTUŁY ===== */
+
+/* TYTUŁY - TEN SAM STYL CO CCMOTO */
+.section-title,
+.sidebar h2 {
+    font-family: 'Orbitron', sans-serif;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+
+    text-shadow:
+        0 0 5px red,
+        0 0 15px rgba(255, 0, 0, 0.5);
+}
+
+.section-title {
+    font-size: 32px;
+    font-weight: 900;
+    margin-bottom: 20px;
+    background: linear-gradient(270deg, red, white, red);
+    background-size: 400% 400%;
+    animation: gradientMove 6s ease infinite;
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* ===== GRID ===== */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+}
+
+/* ===== PRODUKT ===== */
+.product-card {
+    background: #1a1a1a;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid #222;
+    transition: 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+    border-color: red;
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.3);
+}
+
+.product-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+    background: #111;
+}
+
+.product-body {
+    padding: 15px;
+}
+
+.price {
+    color: red;
+    font-weight: bold;
+}
+
+/* ===== BUTTONY ===== */
+.btn-main {
+    background: red;
+    color: white;
+    padding: 14px;
+    border-radius: 8px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.btn-outline {
+    border: 1px solid white;
+    padding: 14px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+/* ===== STRONA PRODUKTU FIX ===== */
+
+.produkt-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 80px;
+    padding: 80px 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* LEWA - obraz */
+.produkt-left {
+    background: #111;
+    padding: 25px;
+    border: 2px solid red;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.produkt-left img {
+    width: 420px;
+    display: block;
+}
+
+/* PRAWA - info */
+.produkt-right {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* NAZWA */
+.produkt-nazwa {
+    font-size: 42px;
+    font-weight: 900;
+}
+
+/* CENA */
+.produkt-cena {
+    color: red;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+/* RATING */
+.rating {
+    color: #ccc;
+    font-size: 14px;
+}
+
+/* USUWAMY TE DZIWNE ELEMENTY */
+.produkt-right::before,
+.produkt-right::after {
+    display: none !important;
+}
+
+/* USUWAMY TE KWADRATY */
+.btn-outline::before,
+.btn-outline::after {
+    display: none !important;
+}
+
+/* PRZYCISKI */
+.produkt-akcje {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 250px;
+}
+
+.btn-main {
+    background: red;
+    padding: 14px;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.btn-main:hover {
+    background: #cc0000;
+}
+
+.btn-outline {
+    border: 1px solid white;
+    padding: 14px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.btn-outline:hover {
+    border-color: red;
+    color: red;
+}
+
+/* ===== KOSZYK ===== */
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: #111;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    transition: 0.3s;
+}
+
+.cart-item:hover {
+    transform: scale(1.02);
+}
+
+.cart-img {
+    width: 90px;
+    border-radius: 8px;
+}
+
+.cart-info {
+    flex: 1;
+}
+
+.cart-info h2 {
+    margin-bottom: 5px;
+}
+
+.cart-price {
+    font-size: 18px;
+    font-weight: bold;
+    color: red;
+}
+
+.cart-remove {
+    color: red;
+    font-size: 22px;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.cart-remove:hover {
+    transform: scale(1.2);
+}
+
+/* PODSUMOWANIE */
+.cart-summary {
+    margin-top: 40px;
+    padding: 20px;
+    background: #111;
+    border-radius: 12px;
+    text-align: right;
+}
+
+.cart-actions {
+    margin-top: 15px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+/* PODSUMOWANIE */
+.cart-summary {
+    margin-top: 30px;
+    text-align: right;
+}
+
+.checkout-btn {
+    background: red;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* ULUBIONE GRID */
+.fav-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.fav-card {
+    background: #111;
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.fav-card:hover {
+    transform: translateY(-5px);
+}
+
+.fav-card img {
+    width: 100%;
+    border-radius: 8px;
+}
+
+/* PRZYCISKI */
+.fav-actions {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.btn-cart {
+    background: red;
+    color: white;
+    padding: 10px;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+.btn-remove {
+    border: 1px solid white;
+    color: white;
+    padding: 10px;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+.hero-bottom {
+    height: 600px;
+    position: relative;
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.8)),
+        url('/static/img/hero2.jpg') center/cover no-repeat;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* tekst */
+.hero-text-bottom {
+    text-align: center;
+}
+
+.hero-text-bottom h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 60px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+/* "Sprawdź" */
+.hero-text-bottom p {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 18px;
+    color: red;
+    margin-top: 10px;
+}
+
+/* ===== IKONY ===== */
+.icons {
+    display: flex;
+    gap: 20px;
+}
+
+.icon:hover {
+    transform: scale(1.2);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+    .produkt-container {
+        flex-direction: column;
+    }
+
+    .page {
+        grid-template-columns: 1fr;
+    }
+}
+
+.product-right {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.product-price {
+    color: red;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+/* PRZYCISKI */
+.product-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.btn {
+    display: block;
+    padding: 12px;
+    border-radius: 8px;
+    text-align: center;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-cart {
+    background: red;
+    color: white;
+}
+
+.btn-cart:hover {
+    background: darkred;
+}
+
+.btn-fav {
+    background: transparent;
+    border: 2px solid white;
+    color: white;
+}
+
+.btn-fav:hover {
+    background: white;
+    color: black;
+}
+
+/* ZOBACZ TEŻ */
+.see-more {
+    margin-top: 40px;
+}
+
+.see-more-link {
+    display: inline-block;
+    margin-top: 10px;
+    color: red;
+    text-decoration: none;
+}
+
+.see-more-link:hover {
+    text-decoration: underline;
+}
+
+/* OPIS NA ŚRODKU */
+.produkt-opis-sekcja {
+    text-align: center;
+    margin-top: 60px;
+}
+
+.opis-tytul {
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.opis-text {
+    font-size: 16px;
+    color: #ccc;
+}
+
+/* CZARNE IKONY */
+.icon svg {
+    stroke: black;
+    transition: 0.3s;
+}
+
+.icon:hover svg {
+    stroke: white;
+}
+
+/* CZERWONA LINIA ANIMOWANA */
+.produkt-opis-sekcja::after {
+    content: "";
+    display: block;
+    width: 120px;
+    height: 3px;
+    background: red;
+    margin: 20px auto 0;
+    animation: moveLine 2s infinite alternate;
+}
+
+@keyframes moveLine {
+    0% {
+        width: 60px;
+    }
+
+    100% {
+        width: 160px;
+    }
+}

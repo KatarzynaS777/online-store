@@ -1,0 +1,166 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <title>CCMoto</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=4">
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="topbar">
+
+    <div class="logo">
+        <a href="{% url 'index' %}">
+            <img src="{% static 'img/logo.png' %}">
+        </a>
+    </div>
+
+    <!-- 🔍 WYSZUKIWARKA -->
+    <form method="GET" action="{% url 'index' %}" class="search-box">
+        <input type="text" name="q" placeholder="Szukaj produktów..." value="{{ query }}">
+    </form>
+
+    <div class="icons">
+
+        <!-- ❤️ ULUBIONE -->
+        <a href="{% url 'ulubione_lista' %}" class="icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="none" stroke="white" stroke-width="2">
+                <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/>
+            </svg>
+
+            {% if liczba_ulubione > 0 %}
+                <span class="cart-count">{{ liczba_ulubione }}</span>
+            {% endif %}
+        </a>
+
+        <!-- 🛒 KOSZYK -->
+        <a href="{% url 'koszyk' %}" class="icon cart-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="none" stroke="white" stroke-width="2">
+                <circle cx="9" cy="21" r="1"/>
+                <circle cx="20" cy="21" r="1"/>
+                <path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.6L23 6H6"/>
+            </svg>
+
+            {% if liczba_koszyk > 0 %}
+                <span class="cart-count">{{ liczba_koszyk }}</span>
+            {% endif %}
+        </a>
+
+    </div>
+
+</header>
+
+<!-- HERO -->
+<section class="hero">
+    <div>
+        <h1>CCMoto</h1>
+        <p>Ty wybierasz styl jazdy</p>
+    </div>
+</section>
+
+<!-- MAIN -->
+<div class="page">
+
+    <!-- LEWA -->
+    <div class="sidebar">
+        <h2>Kategorie</h2>
+
+{% for kategoria in kategorie %}
+    <a href="{% url 'kategoria' kategoria.id %}"
+       class="category-btn {% if wybrana_kategoria.id == kategoria.id %}active{% endif %}">
+        {{ kategoria.nazwa }}
+    </a>
+{% endfor %}
+    </div>
+
+    <!-- PRAWA -->
+    <div class="content">
+
+        <!-- TYTUŁ -->
+        {% if query %}
+            <h2 class="section-title">Wyniki dla: "{{ query }}"</h2>
+        {% elif wybrana_kategoria %}
+            <h2 class="section-title">{{ wybrana_kategoria.nazwa }}</h2>
+        {% else %}
+            <h2 class="section-title">Nasze bestsellery</h2>
+        {% endif %}
+
+        <div class="grid">
+
+            <!-- PRODUKTY -->
+            {% if produkty %}
+                {% for produkt in produkty %}
+                    <div class="product-card">
+
+                        <a href="{% url 'produkt' produkt.id %}">
+                            <img src="{% static produkt.obrazek %}">
+                        </a>
+
+                        <div class="product-body">
+                            <h3>{{ produkt.nazwa }}</h3>
+                            <div class="price">{{ produkt.cena }} zł</div>
+                        </div>
+
+                    </div>
+                {% endfor %}
+
+            <!-- BESTSELLERY -->
+            {% else %}
+                {% for item in bestsellery %}
+                    <div class="product-card">
+
+                        <a href="{% url 'produkt' item.produkt.id %}">
+                            <img src="{% static item.produkt.obrazek %}">
+                        </a>
+
+                        <div class="product-body">
+                            <h3>{{ item.produkt.nazwa }}</h3>
+                            <div class="price">{{ item.produkt.cena }} zł</div>
+                        </div>
+
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- DOLNY BANER -->
+<section class="hero-bottom">
+    <div class="hero-text-bottom">
+        <h2>Nowa kolekcja damska</h2>
+        <p>Sprawdź</p>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <div>
+        <h3>CCMoto</h3>
+        <p>Profesjonalny sklep motocyklowy</p>
+    </div>
+
+    <div>
+        <p>Email: kontakt@ccmoto.pl</p>
+        <p>Tel: 123 456 789</p>
+    </div>
+
+    <div class="socials">
+        <span>📘</span>
+        <span>📸</span>
+    </div>
+
+</footer>
+
+</body>
+</html>
